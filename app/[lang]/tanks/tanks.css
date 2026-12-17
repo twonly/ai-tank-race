@@ -1289,8 +1289,11 @@
   .tanks-app .raceOverview > div { grid-template-columns: 1fr; }
   .tanks-app .raceOverview { padding-block: 22px; }
 }
+@media (max-width: 580px) {
+  .tanks-app .raceNav .wordmark span { display: none; }
+}
 @media (max-width: 540px) {
-  .tanks-app .raceNav .wordmark span, .tanks-app .raceLanguage svg { display: none; }
+  .tanks-app .raceLanguage svg { display: none; }
   .tanks-app .raceLanguage { font-size: 12px; padding-inline: 2px; }
   .tanks-app .raceNav .palette button { padding-inline: 5px; font-size: 11px; }
 }
@@ -1448,7 +1451,7 @@
 }
 .tanks-app .raceNav .newMatch:hover { opacity: .88; }
 .tanks-app .raceNav .newMatch b { display: none; }
-@media (max-width: 1370px) {
+@media (max-width: 1440px) {
   .tanks-app .raceNav nav { gap: 13px; }
 }
 @media (max-width: 750px) {
