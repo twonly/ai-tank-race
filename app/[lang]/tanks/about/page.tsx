@@ -3,7 +3,7 @@ import type { Metadata } from "next";
 import { DEFAULT_LOCALE, localeToLanguage, localizedPath, normalizeLocale } from "@/lib/i18n";
 import { BRAND } from "@/lib/brand";
 import { maxPlayers } from "@/lib/tanks/types";
-import { arenaPath, guidePath, sourceRepository, tankMeta, tankPageMetadata } from "../meta";
+import { arenaPath, guidePath, projectName, sourceRepository, tankMeta, tankPageMetadata } from "../meta";
 import styles from "./guide.module.css";
 
 type Props = { params: Promise<{ lang: string }> };
@@ -44,17 +44,17 @@ export default async function TankGuide({ params }: Props) {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(page).replace(/</g, "\\u003c") }} />
       <div className={styles.inner}>
         <nav className={styles.nav} aria-label={t("坦克赛导航", "Tank arena navigation")}>
-          <a className={styles.brand} href={arena}>{t("TOKRACE 坦克赛", "TOKRACE Tanks")}</a>
+          <a className={styles.brand} href={arena}>{projectName}</a>
           <a className={styles.language} href={localizedPath(guidePath, otherLocale)} hrefLang={otherLocale}>
             {t("English", "中文")}
           </a>
         </nav>
         <section className={styles.hero} aria-labelledby="tank-guide-title">
           <div>
-            <h1 id="tank-guide-title">{t("AI 坦克赛怎么玩？", "How to play AI Tank Arena")}</h1>
+            <h1 id="tank-guide-title">{t("AI 坦克赛怎么玩？", `How to play ${projectName}`)}</h1>
             <p className={styles.lead}>
               {t(
-                `TOKRACE 的 AI 坦克大战在浏览器里开打。每场支持 2 至 ${maxPlayers} 辆车，你可以看模型策略对战、亲自开车，或把自己的打法交给坦克执行。`,
+                `${projectName} 是 TOKRACE 的开源 AI 坦克大战。每场支持 2 至 ${maxPlayers} 辆车，你可以看模型策略对战、亲自开车，或把自己的打法交给坦克执行。`,
                 `TOKRACE runs tank battles for 2–${maxPlayers} tanks in your browser. Watch model strategies compete, drive a tank yourself, or enter a strategy of your own.`,
               )}
             </p>

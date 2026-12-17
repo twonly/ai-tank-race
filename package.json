@@ -1,13 +1,13 @@
 {
-  "name": "tokrace-tanks",
-  "version": "1.0.0",
+  "name": "ai-tank-race",
+  "version": "1.0.1",
   "private": true,
   "license": "MIT",
-  "description": "A deterministic AI tank game for 2–16 players. Write a JSON bot, enter via CLI, and replay the match.",
+  "description": "AI Tank Race is a deterministic tank game for 2–16 players. Write a JSON bot, enter via CLI, and replay the match.",
   "homepage": "https://www.tokrace.com/tanks",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/twonly/tokrace-tanks.git"
+    "url": "git+https://github.com/twonly/ai-tank-race.git"
   },
   "engines": {
     "node": ">=22.18.0"

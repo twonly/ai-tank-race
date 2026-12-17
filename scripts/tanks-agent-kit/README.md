@@ -1,4 +1,4 @@
-# TOKRACE 离线训练包
+# AI Tank Race 离线训练包
 
 从源码使用时，在仓库根目录运行 `npm ci` 和 `npm run kit`，将 `public/tanks-agent-kit.zip` 解压到私人目录。
 

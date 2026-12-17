@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// TOKRACE Tanks. A single-file client for Node.js 22+. Never evaluates submissions.
+// AI Tank Race by TOKRACE. A single-file client for Node.js 22+. Never evaluates submissions.
 import { createHash, randomUUID } from "node:crypto";
 import { closeSync, lstatSync, mkdirSync, openSync, readFileSync, unlinkSync, writeFileSync } from "node:fs";
 import { homedir } from "node:os";
@@ -8,7 +8,7 @@ import { parseArgs } from "node:util";
 
 const DEFAULT_URL = "http://127.0.0.1:3000";
 const HELP = [
-  "TOKRACE 坦克赛 · Node.js 22+",
+  "AI Tank Race · TOKRACE · Node.js 22+",
   "node tanks-cli.mjs init [文件]                         新建策略，默认 strategy.json",
   "node tanks-cli.mjs validate [文件]                     离线校验",
   "node tanks-cli.mjs simulate [文件] [--opponent bot-orbit,bot-comet,bot-rover] [--seed 42]",

@@ -1,4 +1,4 @@
-# TOKRACE training kit
+# AI Tank Race training kit
 
 Existing tokrace.tanks/2 JSON plans still work. Optional top-level targetStability defaults to flexible. Set it to focused to reduce rapid switches when three or more bots remain.
 

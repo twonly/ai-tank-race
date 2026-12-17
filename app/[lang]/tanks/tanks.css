@@ -94,6 +94,7 @@
     background: linear-gradient(90deg, currentColor 34%, transparent 34% 50%, currentColor 50%);
   }
   & .wordmark span {
+    white-space: nowrap;
     color: var(--mute);
     font-size: 13px;
     letter-spacing: 0.04em;
@@ -1279,7 +1280,7 @@
 @media (scripting: enabled) {
   .tanks-app .raceLoading { min-height: min(100dvh - 100px, 920px); }
 }
-@media (min-width: 1191px) and (max-width: 1280px) {
+@media (min-width: 1191px) and (max-width: 1370px) {
   .tanks-app .raceNav nav { gap: 16px; }
   .tanks-app .raceAccount { gap: 8px; }
   .tanks-app .raceNav .wordmark span { display: none; }

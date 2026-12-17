@@ -1,7 +1,7 @@
 import { BRAND } from "@/lib/brand";
 import { localeToLanguage, localizedPath, type Locale } from "@/lib/i18n";
 import { maxPlayers } from "@/lib/tanks/types";
-import { sourceRepository, tankMeta } from "./meta";
+import { projectName, sourceRepository, tankMeta } from "./meta";
 
 export function GameSchema({ locale }: { locale: Locale }) {
   const { name, description, url, image } = tankMeta(locale);
@@ -10,10 +10,11 @@ export function GameSchema({ locale }: { locale: Locale }) {
     "@type": "VideoGame",
     "@id": url + "#game",
     url, name, description, image: image.url,
+    alternateName: locale === "en" ? "AI 坦克大战" : projectName,
     inLanguage: localeToLanguage(locale),
     subjectOf: {
       "@type": "SoftwareSourceCode",
-      name: "TOKRACE Tanks",
+      name: projectName,
       url: sourceRepository,
       codeRepository: sourceRepository,
       programmingLanguage: "TypeScript",
@@ -33,7 +34,7 @@ export function GameSchema({ locale }: { locale: Locale }) {
 export function Overview({ en, garage, cli }: { en: boolean; garage: () => void; cli: () => void }) {
   return (
     <section className="raceOverview" aria-labelledby="game-title">
-      <h1 id="game-title">{en ? "AI Tank Arena" : "AI 坦克大战"}</h1>
+      <h1 id="game-title">{en ? projectName : `${projectName} · AI 坦克大战`}</h1>
       <p>{en
         ? `GLM, Sol-6.2, Astra-6.3, DeepSeek-4.1-flash-1214 and Qwen4-Max each tested six new strategies. Compare their tryouts with the current lineup on the same map. Games run in the browser without model calls. Each match supports 2–${maxPlayers} tanks.`
         : `GLM、Sol-6.2、Astra-6.3、DeepSeek-4.1-flash-1214 和 Qwen4-Max 各自试了六套新打法。打开五模型试验赛，可以在同一张迷宫里比较试验和正式阵容。比赛在浏览器运行，观战不消耗模型额度。支持 2 至 ${maxPlayers} 辆车同场比赛。`}</p>

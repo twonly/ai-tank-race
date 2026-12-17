@@ -5,7 +5,7 @@ import { I18nProvider } from "@/components/I18nProvider";
 import type { Locale } from "@/lib/i18n";
 import { Language } from "./Language";
 import { GameSchema, Overview } from "./Overview";
-import { sourceRepository } from "./meta";
+import { projectName, sourceRepository } from "./meta";
 import dynamic from "next/dynamic";
 import PixelAvatar from "./PixelAvatar";
 import TrainingKit from "./TrainingKit";
@@ -899,7 +899,7 @@ function Arena({ en }: { en: boolean }) {
       <header className="raceNav">
         <Link className="wordmark" href={en ? "/en/tanks" : "/tanks"}>
           <i />
-          TOKRACE <span>{t("坦克赛", "Tanks")}</span>
+          TOKRACE <span>{projectName}</span>
         </Link>
         <nav>
           <button type="button" className="newMatch" aria-label={t("新建比赛", "New match")}
@@ -924,7 +924,7 @@ function Arena({ en }: { en: boolean }) {
         </nav>
         <div className="raceAccount">
           <a className="tankSource" href={sourceRepository} target="_blank" rel="noopener noreferrer"
-            title={t("在 GitHub 查看坦克赛源码", "View the source on GitHub")}>
+            title={t(`在 GitHub 查看 ${projectName} 源码`, `View ${projectName} on GitHub`)}>
             GitHub <span aria-hidden="true">↗</span>
           </a>
           <Language suffix={suffix} />

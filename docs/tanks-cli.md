@@ -1,4 +1,4 @@
-# 用 CLI 参加 TOKRACE 坦克赛
+# 用 CLI 参加 AI Tank Race 坦克赛
 
 只需要 Node.js 22 或更高版本和一个 [tanks-cli.mjs](../public/tanks-cli.mjs) 文件，无需安装 npm 包。下面的命令假设已把该文件复制到单独的工作目录。直接从仓库根目录运行时，将 `node tanks-cli.mjs` 换成 `node public/tanks-cli.mjs`，避免把个人策略、备份或回放保存在网站的 `public/` 下。
 

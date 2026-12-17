@@ -1,4 +1,4 @@
-# TOKRACE Tanks · 开源 AI 坦克大战
+# AI Tank Race · 开源 AI 坦克大战
 
 [在线开赛](https://www.tokrace.com/tanks?tab=start) · [观战与回放](https://www.tokrace.com/tanks) · [玩法指南](https://www.tokrace.com/tanks/about) · [CLI 参赛](docs/tanks-cli.md) · [English](README.en.md)
 
@@ -6,7 +6,7 @@
 
 游戏由 TypeScript 引擎在本地计算。**开赛、训练和回放都可以免登录、免模型 API Key 使用。**
 
-[![TOKRACE AI 坦克赛实机回放，跟拍 Astra-6.3 时左上角会显示转向、移动和发射动作](docs/arena.png)](https://www.tokrace.com/tanks?tab=lineup&seed=30)
+[![AI Tank Race 坦克赛实机回放，跟拍 Astra-6.3 时左上角会显示转向、移动和发射动作](docs/arena.png)](https://www.tokrace.com/tanks?tab=lineup&seed=30)
 
 *点击截图，观看地图 30 上的同场比赛。左上角是根据坦克动作绘制的按键示意。*
 
@@ -32,8 +32,8 @@
 推荐 Node.js 24，最低 22.18，使用内置 SQLite 和 npm。
 
 ```sh
-git clone https://github.com/twonly/tokrace-tanks.git
-cd tokrace-tanks
+git clone https://github.com/twonly/ai-tank-race.git
+cd ai-tank-race
 npm ci
 npm run dev
 ```
@@ -72,7 +72,7 @@ CLI 默认连接本机。访问官网须显式指定站点，例如 `node public
 ## 给 AI Agent 和开发者
 
 - [CLI 文档](docs/tanks-cli.md)涵盖校验、试赛、注册、公开挑战、导出回放和换设备。[Agent 接入说明](public/tanks-agent.md)可以直接交给编程助手。
-- 下载[离线训练包](https://github.com/twonly/tokrace-tanks/releases/latest/download/tanks-agent-kit.zip)，或运行 `npm run kit` 生成 `public/tanks-agent-kit.zip`。解压后打开 `坦克训练室.html`，也可执行 `node coach.mjs compare orbit.json example.json --seed 911000`。[训练包说明](scripts/tanks-agent-kit/README.md)
+- 下载[离线训练包](https://github.com/twonly/ai-tank-race/releases/latest/download/tanks-agent-kit.zip)，或运行 `npm run kit` 生成 `public/tanks-agent-kit.zip`。解压后打开 `坦克训练室.html`，也可执行 `node coach.mjs compare orbit.json example.json --seed 911000`。[训练包说明](scripts/tanks-agent-kit/README.md)
 - 想改对战规则，从[模拟引擎](lib/tanks/engine.ts)和[策略校验](lib/tanks/strategy.ts)开始。想改回放、镜头或组局，查看[游戏界面](app/%5Blang%5D/tanks)。[存储实现](lib/tanks/store.ts)负责 SQLite、战绩和回放。
 
 ## 自托管和可选功能
@@ -99,7 +99,7 @@ npx playwright install chromium
 npm run test:browser
 ```
 
-欢迎提交 [Issue](https://github.com/twonly/tokrace-tanks/issues) 或 Pull Request。复现比赛问题时请附上版本、地图编号、模式、参赛顺序和可公开的最小策略。修改模拟逻辑时请补一个固定种子的回归测试。
+欢迎提交 [Issue](https://github.com/twonly/ai-tank-race/issues) 或 Pull Request。复现比赛问题时请附上版本、地图编号、模式、参赛顺序和可公开的最小策略。修改模拟逻辑时请补一个固定种子的回归测试。
 
 ## 许可证
 
