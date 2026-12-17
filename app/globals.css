@@ -1,0 +1,21 @@
+:root {
+  --font-num: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  --font-title: "Songti SC", "Noto Serif SC", SimSun, serif;
+  font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", "Segoe UI", sans-serif;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  -webkit-text-size-adjust: 100%;
+  background: #000;
+}
+*, ::before, ::after { box-sizing: border-box; margin: 0; padding: 0; border: 0 solid; }
+button, input, textarea, select { background-color: transparent; font: inherit; color: inherit; }
+button, summary { cursor: pointer; }
+a { color: inherit; text-decoration: inherit; }
+svg, img, canvas { display: block; vertical-align: middle; }
+img { max-width: 100%; height: auto; }
+table { border-collapse: collapse; }
+h1,h2,h3,h4,h5,h6 { font-size: inherit; font-weight: inherit; }
+ol,ul { list-style: none; }
+summary { display: list-item; }
+[hidden] { display: none !important; }
+@media (max-width: 640px) { button { min-height: 44px; } }

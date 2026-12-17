@@ -1,0 +1,125 @@
+.flipBox {
+  border-top: 1px solid var(--rule);
+  margin-top: 20px;
+  padding-top: 18px;
+}
+.flipBanner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 14px;
+  padding: 12px 14px;
+  border-radius: 12px;
+  border: 1px solid color-mix(in srgb, var(--blue) 35%, var(--rule));
+  background: color-mix(in srgb, var(--blue) 6%, transparent);
+}
+.flipBannerText {
+  min-width: 0;
+  flex: 1 1 220px;
+}
+.flipBannerText strong {
+  display: block;
+  font-size: 13.5px;
+  color: var(--fg);
+}
+.flipBannerText small {
+  display: block;
+  margin-top: 2px;
+  font-size: 12.5px;
+  color: var(--mute);
+}
+.flipStage {
+  margin-top: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.exampleTabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.exampleTab {
+  padding: 5px 10px;
+  border-radius: 999px;
+  border: 1px solid var(--rule);
+  background: transparent;
+  color: var(--mute);
+  font-size: 12px;
+  cursor: pointer;
+}
+.exampleTabActive {
+  border-color: var(--blue);
+  color: var(--blue);
+  background: color-mix(in srgb, var(--blue) 10%, transparent);
+  font-weight: 600;
+}
+.pairGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+@media (max-width: 560px) {
+  .pairGrid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+.pane {
+  border: 1px solid var(--rule);
+  border-radius: 12px;
+  overflow: hidden;
+  background: var(--bg);
+}
+.paneNew {
+  border-color: color-mix(in srgb, var(--blue) 45%, var(--rule));
+}
+.paneHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 7px 10px;
+  font-size: 12.5px;
+  border-bottom: 1px solid var(--rule);
+}
+.paneTag {
+  font-weight: 600;
+  color: var(--fg);
+}
+.paneOutcomeWin {
+  color: var(--blue);
+  font-weight: 600;
+}
+.paneOutcomeLoss {
+  color: var(--orange);
+}
+.pane .paneCanvas {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 10 !important;
+  cursor: default;
+}
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 10px;
+}
+.controls button {
+  padding: 5px 10px;
+  min-height: 32px;
+  font-size: 12.5px;
+}
+.scrubber {
+  flex: 1 1 160px;
+  accent-color: var(--blue);
+}
+.clock {
+  font-size: 12.5px;
+  color: var(--mute);
+  min-width: 72px;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}

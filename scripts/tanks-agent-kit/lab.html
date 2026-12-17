@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; worker-src blob:; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>TOKRACE · 坦克训练室</title>
+<style>
+:root{color-scheme:light dark;--bg:#fafaf8;--fg:#151918;--dim:#616966;--hair:#d9dfda;--panel:#fff;--soft:#edf0ec;--new:#006b52;--neg:#ae4228;--bar:#969e9b;--chart:#119e77;--sel:#ddf4ec}
+:root[data-theme=dark]{--bg:#101211;--fg:#f2f5f3;--dim:#afb9b3;--hair:#343934;--panel:#191c1b;--soft:#242b27;--new:#61e9bd;--neg:#ff997f;--bar:#949e99;--chart:#44d3a9;--sel:#133a2d}
+*{box-sizing:border-box}body{background:var(--bg);color:var(--fg);font:15px/1.6 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;margin:0;font-variant-numeric:tabular-nums}
+main,header{max-width:1010px;padding:0 28px;margin:auto}
+header,.row,.rail,.bar,.tabs{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+header{height:68px;border-bottom:1px solid var(--hair);font-size:13px}
+header b{font-style:italic;font-weight:900;font-size:19px;letter-spacing:-.6px}header b span{color:var(--new);margin-right:7px}
+.push{margin-left:auto}.row{justify-content:space-between}.hero{padding:28px 0 24px}
+h1,h2,p,h3{margin:0}h1{font-size:clamp(26px,4vw,36px);letter-spacing:-1px;font-weight:730}h2{font-size:19px}h3{font-size:16px}
+p,small,.dim,summary{color:var(--dim)}small,.small{font-size:13px}button,textarea{font:inherit;color:inherit}
+button{cursor:pointer;background:var(--panel);border:1px solid var(--hair);border-radius:8px;padding:8px 15px;font-size:14px;font-weight:550}
+button.primary,button[aria-pressed=true]{color:var(--bg);background:var(--fg);border-color:var(--fg)}
+button:hover:not(:disabled){box-shadow:0 0 0 1px var(--fg)}button:disabled{opacity:.45;cursor:default}
+button:focus-visible,summary:focus-visible,textarea:focus-visible{outline:2px solid var(--new);outline-offset:3px}
+button.flat{background:transparent;border:none;padding:7px 6px;color:var(--dim);font-size:13px}
+#setup,.panel{background:var(--panel);border:1px solid var(--hair);border-radius:14px;padding:22px 24px;margin-bottom:16px}
+#setup{border-color:var(--new)}textarea{width:100%;resize:vertical;border:1px solid var(--hair);border-radius:8px;background:var(--bg);font:13px/1.6 ui-monospace,monospace;padding:14px;margin:14px 0}
+#status{padding:10px 0;color:var(--new);font-weight:600}#status:empty{display:none}#status.bad{color:var(--neg)}
+#badge{font-size:12px;background:var(--sel);color:var(--new);padding:3px 9px;border-radius:5px;font-weight:650}
+.chapters{display:grid;grid-template-columns:1.28fr 1fr;gap:28px}.chapters>div+div{border-left:1px solid var(--hair);padding-left:26px}
+.tabs{gap:4px;margin:19px 0}.tabs button{font-size:13px;padding:6px 11px;border-color:transparent}
+.bar{margin:16px 0 4px;gap:9px;flex-wrap:nowrap}.bar strong{min-width:77px;text-align:right;font-size:22px}.bar label{min-width:47px;font-size:14px}
+.track{flex:1;overflow:hidden;height:13px;background:var(--soft);border-radius:3px}.track i{display:block;height:100%;background:var(--bar);border-radius:3px}.track.candidate i{background:var(--chart)}
+.good{color:var(--new)}.loss{color:var(--neg)}.band{margin:18px 0 8px;padding-top:14px;border-top:1px solid var(--hair)}
+.kpi{font-size:23px;letter-spacing:-.7px;font-weight:750}.split{padding-top:18px}.split h2{margin-bottom:10px}
+#stages{margin-top:10px}.stage{display:grid;grid-template-columns:62px 1fr auto;gap:8px;align-items:center;padding:10px 0;border-bottom:1px solid var(--hair)}
+.stage:last-child{border:none}.stage b{font-size:14px}.stage span{font-size:13px}.stage em{font-size:12px;font-style:normal;color:var(--dim)}
+#map{margin:12px 0;display:grid;grid-template-columns:repeat(20,1fr);gap:3px}#map i{display:block;height:13px;background:var(--soft);border-radius:2px}#map .plus{background:var(--chart)}#map .minus{background:var(--neg)}
+summary{cursor:pointer;font-size:14px;font-weight:550}details{border-top:1px solid var(--hair);padding:12px 0}
+pre{white-space:pre-wrap;word-break:break-word;color:var(--dim);font-size:13px}#notes{margin-bottom:14px}
+#report{padding-bottom:8px}#status,#notes,.note{overflow-wrap:anywhere}
+footer{margin:12px 0 42px}.note{font-size:13px;line-height:1.75;margin-top:8px}label{font-size:14px}input{accent-color:var(--new)}
+@media(max-width:760px){main,header{padding:0 15px}.hero{padding:19px 0}.chapters{grid-template-columns:1fr;gap:10px}.chapters>div+div{border:none;border-top:1px solid var(--hair);padding:16px 0 0}.panel,#setup{padding:17px}header{height:57px}.tabs button{padding:6px 9px}.rail{gap:7px}.bar strong{font-size:20px}.row{gap:9px}.kpi{font-size:20px}#map{grid-template-columns:repeat(16,1fr)}button{padding:8px 12px}.stage{grid-template-columns:54px 1fr auto}}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<header><b><span>//</span>TOKRACE</b><span class="dim">坦克训练室</span><button id="theme" class="push flat">切换黑底</button></header>
+<main>
+<div class="hero row"><div><h1>训练你的坦克</h1><p>在本机比较策略，用新地图复测。不会上传或修改线上版本。</p></div>
+<div class="rail"><button id="sample">查看示例</button><button class="primary" id="open">用我的策略训练 →</button></div></div>
+<section id="setup" hidden>
+<div class="row"><h2>原版策略</h2><div class="rail"><button id="file">导入 JSON</button><button id="startOrbit">填入 Orbit</button><button id="close" class="flat">收起</button></div></div>
+<p class="note">从「我的坦克」导出策略，或在下方粘贴。只需策略 JSON，请勿使用密钥备份。</p>
+<input type="file" accept=".json,application/json" hidden id="input">
+<textarea id="raw" rows="9" placeholder="粘贴 tokrace.tanks/2 策略" spellcheck="false" aria-label="策略 JSON"></textarea>
+<div class="row"><label><input id="extra" type="checkbox"> 加测 16 车混战（需要更多时间）</label>
+<div class="rail"><button id="stop" hidden>停止</button><button class="primary" id="run">开始本地训练</button></div></div>
+<div id="status" role="status"></div>
+<p class="note">按四车胜场筛选。每轮比较原版或上一轮优胜者与最多 10 个新方案。原有规则会保留，部分试验会调整速度、目标、间距、跟随时间或活动范围。每次重新抽取地图。换目标默认为灵活，也会测试专注模式。</p>
+</section>
+<div id="report">
+<section class="panel">
+<div class="row"><div class="rail"><h2 id="title"></h2><span id="badge"></span></div><small id="size"></small></div>
+<div class="chapters">
+<div>
+<div class="tabs" id="tabs" aria-label="选择赛制"></div>
+<div id="bars"></div>
+<div class="band"><div class="kpi" id="gain"></div><p id="opinion" class="note"></p></div>
+<div id="map" aria-hidden="true"></div><p id="detail" class="small"></p>
+</div>
+<div class="split">
+<h2>三轮训练记录</h2><p class="small">同一组 12 张地图，每个方案 48 局。每轮胜场相同就比较平局数，仍相同则优先留用当前版本。</p>
+<div id="stages"></div>
+<div class="band"><h3>候选改了什么</h3><p class="note" id="changes"></p></div>
+<div id="again" class="band" hidden><h3>换一批地图，还能赢吗？</h3><div id="recheck"></div></div>
+</div></div>
+</section>
+<section class="panel">
+<div class="row"><h2 id="advice">保留原版，候选另存</h2><div class="rail"><button id="export">导出复盘</button><button class="primary" id="take">下载候选 JSON</button></div></div>
+<p class="note" id="notes"></p>
+<details><summary>哪些规则在原版中被挡住了？</summary><div id="rules"></div></details>
+<details><summary>查看候选 JSON</summary><pre id="plan"></pre></details>
+<details><summary>怎样交给自己的 AI 继续练？</summary><p class="note">把导出的复盘交给能读文件的 AI，要求它分析退步最多的赛制，只提出一处修改并返回完整的合法策略。把新版本放回上方训练。要做严格比较，需要在相同的新地图上让原版和新版再比一次。复盘含私有策略，分享前请确认接收方。</p></details>
+<details><summary>对手、计分和样本范围</summary><p id="method" class="note"></p></details>
+</section>
+</div>
+<footer><p class="small">本地实验 · 游戏引擎 __SHORT__ · 使用预设改动和实测筛选，没有调用大模型。刷新页面将清空本次训练。</p></footer>
+</main>
+<script>
+'use strict';
+const workerSource=__WORKER__, example=__SAMPLE__, engineHash='__ENGINE__';
+const el=id=>document.getElementById(id), say=(id,v)=>{el(id).textContent=v}, pretty=o=>JSON.stringify(o,null,2);
+const eq=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
+let current,runner=null,workerURL;
+const names={duel:'单挑',four:'4 车',nine:'9 车',large:'16 车'};
+const labels={route:'路线',speed:'速度',dodge:'避让',fireIntervalMs:'发射间隔',target:'目标',targetStability:'换目标',preferredGap:'期望间距',pursuitMs:'跟随时间',roamRadius:'活动范围',rules:'条件规则',shoot:'发射时机',rerouteMs:'改道间隔'};
+const vals={focused:'专注',flexible:'灵活',shortest:'短路线',fewTurns:'少转弯',normal:'普通',fast:'快',slow:'慢',nearest:'最近',visible:'可见优先',leader:'领先者',onSight:'看见对手时',always:'持续请求',off:'关',brake:'刹车',sidestep:'侧移'};
+const val=(k,v)=>v===undefined?'默认值':typeof v==='number'?v+(k.endsWith('Ms')?' 毫秒':' 格'):vals[v]??v;
+function change(a,b){
+ const tokens=[];
+ for(const k of Object.keys(labels))if(!eq(a[k],b[k])){
+  if(k==='rules'){
+   for(const r of b.rules||[])if(!a.rules?.some(x=>eq(r,x)))tokens.push('调整 '+r.when+' 规则');
+  }else tokens.push(labels[k]+'从'+val(k,a[k])+'改为'+val(k,b[k]));
+ }
+ return tokens.join('，')||'原版保留，没有选出新改动';
+}
+function make(tag,parent,txt,cl){
+ const n=document.createElement(tag);if(cl)n.className=cl;
+ if(txt!=null)n.textContent=txt;parent.append(n);return n;
+}
+function switchMode(mode){
+ const stat=current.results[mode],d=stat.deltaPP;
+ el('again').hidden=!current.sample;
+ el('recheck').replaceChildren();
+ if(current.sample){
+  const reps=current.replication.map(x=>x.results[mode]).filter(Boolean);
+  if(!reps.length)make('p',el('recheck'),'16 车目前只测了一批。','note');
+  for(const rep of reps){
+   make('p',el('recheck'),rep.maps+' 张新图 · 各 '+rep.games+' 局　'+rep.before+' 胜 → '+rep.after+' 胜（'+(rep.delta>0?'+':'')+rep.delta.toFixed(1)+' 个百分点）','note');
+  }
+  if(reps.some(x=>x.delta*d<0))make('p',el('recheck'),'换图后胜率变化方向反转，暂不建议替换。','loss small');
+ }
+ for(const b of el('tabs').children)b.setAttribute('aria-pressed',String(b.dataset.mode===mode));
+ el('bars').replaceChildren();
+ for(const [i,entry] of [stat.before,stat.after].entries()){
+  const n=entry.wins+entry.losses+entry.draws, pct=entry.wins/n*100;
+  const row=make('div',el('bars'),null,'bar');
+  make('label',row,i?'候选':'原版');
+  const track=make('div',row,null,i?'track candidate':'track');
+  make('i',track).style.width=pct+'%';
+  make('strong',row,pct.toFixed(1)+'%',i?'good':'');
+  make('small',el('bars'),entry.wins+' 胜 · '+entry.draws+' 平 · '+entry.losses+' 负　共 '+n+' 局');
+ }
+ const [lo,hi]=stat.bootstrap95PP;
+ say('gain',Math.abs(d)<.0001?'两版胜率相同':'胜率'+(d>0?'提高 ':'下降 ')+Math.abs(d).toFixed(1)+' 个百分点');
+ el('gain').className='kpi '+(d>0?'good':d<0?'loss':'');
+ const msg=lo>0?'这组新地图上，候选更占优。':hi<0?'这组新地图上，原版更占优。':eq(current.baseline,current.candidate)?'两版策略一致。':'差异仍可能来自地图波动，建议多测几组。';
+ say('opinion',msg+'按地图重采样，胜率差的 95% 区间约为 '+lo.toFixed(1)+' 到 '+hi.toFixed(1)+' 个百分点。');
+ el('map').replaceChildren();
+ stat.before.maps.forEach((m,i)=>{
+  const score=x=>x.split('W').length-1;
+  const v=score(stat.after.maps[i])-score(m);
+  make('i',el('map'),null,v>0?'plus':v<0?'minus':'').title='地图 '+(i+1)+'　原版 '+score(m)+' 胜，候选 '+score(stat.after.maps[i])+' 胜';
+ });
+ say('detail','每格一张新地图。候选多赢 '+stat.mapWins+' 张，持平 '+stat.mapTies+' 张，少赢 '+stat.mapLosses+' 张。');
+}
+function render(r){
+ current=r;
+ const same=eq(r.baseline,r.candidate);
+ say('title',r.sample?'Orbit 首批复测':'我的策略复测结果');
+ say('badge',r.sample?'历史示例':'本机实测');
+ say('size','训练 '+r.trainGames+' 局 · '+(r.sample?'首批复测 ':'复测 ')+(r.total-r.trainGames)+' 局');
+ el('tabs').replaceChildren();
+ for(const id of Object.keys(r.results)){
+  const b=make('button',el('tabs'),names[id]);b.dataset.mode=id;b.onclick=()=>switchMode(id);
+ }
+ switchMode('four');
+ el('stages').replaceChildren();
+ let last=r.baseline;
+ const line=(name,action,wins)=>{
+  const row=make('div',el('stages'),null,'stage');
+  make('em',row,name);make('span',row,action);make('b',row,wins+' 胜');
+ };
+ line('起点',r.sample?'Orbit':'导入的原版',r.rounds[0].find(row=>eq(row.strategy,r.baseline)).wins);
+ r.rounds.forEach((round,i)=>{
+  const top=round[0];
+  const modified=Object.keys(labels).filter(k=>!eq(top.strategy[k],last[k])).map(k=>labels[k]).join('、');
+  line('第 '+(i+1)+' 轮',modified?'调整'+modified:'保留上一版',top.wins);last=top.strategy;
+ });
+ say('changes',change(r.baseline,r.candidate)+'。');
+ say('advice',r.sample?'换图后结果反转，保留原版':same?'本轮保留原版':r.results.four.bootstrap95PP[0]>0?'可以试用候选，建议保留原版':'暂留原版，继续试验');
+ el('take').disabled=same;
+ say('notes',r.sample?'四车赛首批提高了 6.9 个百分点。换另一批 80 张地图，反而少赢 3 局。可下载候选继续验证。':same?'本轮没有筛出更好的新方案。':'候选只按四车训练成绩选出。各赛制复测独立计分，下载不会更换线上策略。');
+ say('plan',pretty(r.candidate));
+ el('rules').replaceChildren();
+ if(!r.trace.length)make('p',el('rules'),'原版没有条件规则。','note');
+ else{
+   make('p',el('rules'),'统计原版在 48 局训练中的决策帧。每帧只采用第一条条件成立的规则。','note');
+   r.trace.forEach((t,i)=>make('p',el('rules'),(i+1)+'. '+t.when+'　条件成立 '+t.available+' 帧，采用 '+t.selected+' 帧，被前面的规则挡住 '+(t.available-t.selected)+' 帧。'+(!t.available?'本次未遇到该条件。':!t.selected?'建议检查规则顺序。':''),'note'));
+ }
+ say('method',(r.sample?'图表显示首批复测，补充复测不计入上方局数。候选固定后，另用 CLI 做了两次复测。':'')+'训练对手从 Comet、Rover、Flux、Drift 中选三辆。单挑和四车复测另外加入 Echo、Kite、Vela，九车复测使用全部八辆陪练。'+(r.results.large?(r.sample?'示例的十六车加测含八辆陪练、四份模型首赛策略和三份本地策略。':'十六车加测含八辆陪练和七份不同的陪练变体。'):'')+'原版和候选都打相同的地图、对手与起点，轮换所有位置。训练与复测不共用地图种子。胜率按胜场除以全部局数计算。区间用一万次成对地图重采样估计，只适用于本批陪练和地图。');
+}
+const msg=(text,error=false)=>{say('status',text);el('status').className=error?'bad':''};
+function busy(b){
+ for(const id of ['raw','run','file','extra','close','sample','open','startOrbit','input'])el(id).disabled=b;
+ el('stop').hidden=!b;el('report').hidden=b;
+}
+function stop(){if(runner)runner.terminate();runner=null;if(workerURL)URL.revokeObjectURL(workerURL);workerURL=null;busy(false)}
+el('stop').onclick=()=>{stop();msg('已停止。下方保留上一次的结果。')};
+el('run').onclick=()=>{
+ if(!el('raw').value.trim()){msg('请先导入或粘贴策略。',true);return}
+ busy(true);msg('正在校验策略…');
+ try{
+   workerURL=URL.createObjectURL(new Blob([workerSource],{type:'text/javascript'}));
+   const w=runner=new Worker(workerURL);
+   w.onerror=e=>{if(w===runner){stop();msg('本地计算未能启动，请用桌面浏览器打开。'+e.message,true)}};
+   w.onmessage=({data})=>{
+    if(w!==runner)return;
+    if(data.error){stop();msg(data.error+'。下方仍是上一次的结果。',true);return}
+    if(data.status){msg(data.status+' · 已完成 '+data.total+' 局');return}
+    if(data.done){stop();render(data.done);el('setup').hidden=true;msg('');el('report').scrollIntoView({block:'start'})}
+   };
+   w.postMessage({raw:el('raw').value,seed:10000000+crypto.getRandomValues(new Uint32Array(1))[0]%1200000000,large:el('extra').checked});
+ }catch(e){stop();msg(e.message,true)}
+};
+el('open').onclick=()=>{el('setup').hidden=false;msg('');el('raw').focus()};
+el('close').onclick=()=>el('setup').hidden=true;
+el('sample').onclick=()=>{el('setup').hidden=true;render(example)};
+el('startOrbit').onclick=()=>{el('raw').value=pretty(example.baseline);msg('已填入网页默认策略。')};
+el('file').onclick=()=>el('input').click();
+el('input').onchange=async e=>{
+ const f=e.target.files[0];if(!f)return;e.target.value='';
+ if(f.size>16384||/private\.json$/i.test(f.name)){msg('请用 16 KiB 以内的策略文件，不能导入密钥备份。',true);return}
+ const s=await f.text();if(/tkr_|"key"\s*:/.test(s)){msg('发现疑似密钥，已拒绝导入。',true);return}
+ if(!runner){el('raw').value=s;msg('已导入 '+f.name)}
+};
+function download(name,data){
+ const link=document.createElement('a'),url=URL.createObjectURL(new Blob([pretty(data)+'\n'],{type:'application/json'}));
+ link.href=url;link.download=name;link.click();setTimeout(()=>URL.revokeObjectURL(url),3000);
+}
+el('take').onclick=()=>download('candidate-'+current.seed+'.json',current.candidate);
+el('export').onclick=()=>download('review-'+current.seed+'.json',{engineHash:current.sample?'c24ca405f635f5e6894eeb327e4fe46b3e528b144a795cd51641b061fb6f906d':engineHash,goal:'Improve 4-car wins while checking regressions by format. Compare paired maps. Propose a single change. No public submission.',...current});
+el('theme').onclick=()=>{const isDark=document.documentElement.dataset.theme==='dark';document.documentElement.dataset.theme=isDark?'light':'dark';say('theme',isDark?'切换黑底':'切换白底')};
+render(example);
+</script>
+</body></html>

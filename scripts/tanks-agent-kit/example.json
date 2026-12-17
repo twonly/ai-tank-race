@@ -1,0 +1,10 @@
+{
+  "format": "tokrace.tanks/2",
+  "route": "shortest",
+  "rerouteMs": 1500,
+  "shoot": "onSight",
+  "speed": "normal",
+  "dodge": "sidestep",
+  "target": "visible",
+  "fireIntervalMs": 900
+}

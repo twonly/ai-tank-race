@@ -1,0 +1,254 @@
+/* The replay shrinks to fit the available height, even on a wide screen. */
+.local {
+  container-type: inline-size;
+}
+
+.local:global(.expanded) :is(:global(.teamGrid), :global(.matchup)) {
+  min-width: min(96vw, 670px);
+}
+
+.local:global(.spectator) :global(.teamGrid) {
+  grid-auto-columns: auto;
+  justify-content: space-between;
+  column-gap: clamp(8px, 2cqi, 24px);
+}
+
+.local:global(.spectator) :global(.teamGrid) b {
+  margin-left: 2px;
+}
+
+.local:global(.spectator) :global(.team) strong {
+  white-space: normal;
+  text-wrap: balance;
+  line-height: 1.08;
+  max-height: 2.16em;
+}
+
+@container (max-width: 775px) {
+  .local:global(.spectator) :global(.team) {
+    gap: 5px;
+    font-size: 14px;
+  }
+}
+
+@container (max-width: 510px) {
+  .local:global(.spectator) :global(.teamGrid) {
+    grid-template-rows: repeat(2, 1fr);
+    gap: 1px 14px;
+    height: 64px;
+    padding-block: 2px;
+  }
+
+  .local:global(.spectator) :global(.team) {
+    font-size: 13px;
+  }
+
+  .local[data-players="5"] :global(.teamGrid) {
+    grid-auto-flow: row dense;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    column-gap: 10px;
+  }
+
+  .local :global(.teamGrid) > [data-wide] {
+    grid-column: span 2;
+  }
+}
+
+@container (max-width: 365px) {
+  .local[data-players="5"] :global(.teamGrid) :global(.team) {
+    gap: 3px;
+    font-size: 12px;
+  }
+
+  .local[data-players="5"] :global(.teamGrid) i {
+    display: none;
+  }
+
+  .local:global(.spectator) :global(.playbar) {
+    gap: 3px;
+    font-size: 11px;
+  }
+}
+
+/* A bounded score list leaves the canvas and playback controls their space. */
+.board {
+  display: grid;
+  margin-bottom: 8px;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-auto-rows: 21px;
+  column-gap: 18px;
+  padding: 5px 0;
+  max-height: 94px;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: var(--track) transparent;
+  overscroll-behavior: contain;
+  scroll-snap-type: y proximity;
+}
+
+.score {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+  scroll-snap-align: start;
+}
+
+.score i {
+  flex: none;
+  width: 7px;
+  height: 7px;
+  background-color: currentColor;
+  border-radius: 50%;
+}
+
+.score strong {
+  min-width: 0;
+  white-space: nowrap;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.score b {
+  margin-left: auto;
+  font-family: var(--font-num);
+}
+
+.crowd:global(.expanded) .board {
+  padding-block: 0;
+  max-height: 63px;
+}
+
+@media (max-width: 640px) {
+  .board {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    padding-block: 0;
+    max-height: 63px;
+  }
+
+  .crowd:global(.spectator) :global(.playbar) {
+    gap: 6px;
+  }
+}
+
+@media (max-width: 365px) {
+  .crowd:global(.spectator) :global(.playbar) {
+    gap: 4px;
+    font-size: 11px;
+  }
+}
+
+@media (orientation: landscape) and (max-height: 540px) {
+  .local:not([data-players="5"]) :global(.teamGrid) {
+    height: 35px;
+    grid-template-rows: 1fr;
+    gap: 5px;
+    padding: 0;
+  }
+
+  .local:global(.spectator) :global(.teamGrid) b {
+    font-size: 13px;
+    margin-left: 0;
+  }
+
+  @container (max-width: 510px) {
+    .local[data-players="5"] :global(.teamGrid) {
+      height: 46px;
+      padding: 0;
+    }
+    .local[data-players="5"]:global(.expanded) canvas {
+      max-width: calc((100dvh - 115px) * 1.6);
+    }
+  }
+
+  .local:global(.spectator) :global(.team) {
+    gap: 4px;
+    font-size: 12px;
+  }
+
+  .crowd:global(.spectator) .board {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    max-height: 38px;
+    padding: 0;
+    grid-auto-rows: 19px;
+    column-gap: 12px;
+  }
+
+  .score {
+    font-size: 12px;
+  }
+}
+
+/* Six-way trials have room for every score, including two-line model names. */
+.crowd[data-players="6"] .board {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-auto-rows: minmax(21px, auto);
+  max-height: none;
+  row-gap: 2px;
+}
+
+.crowd[data-players="6"] .score strong {
+  line-height: 1.12;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  text-wrap: balance;
+  overflow: visible;
+}
+
+@media (max-width: 640px) {
+  .crowd[data-players="6"] .board {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 10px;
+  }
+  .crowd[data-players="6"] .score {
+    gap: 4px;
+    font-size: 12px;
+  }
+}
+
+.hudKey {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 2px 12px;
+  color: var(--mute);
+  font-size: 12px;
+  line-height: 1.45;
+  margin-bottom: 2px;
+}
+
+.hudKey button {
+  color: var(--fg);
+  min-height: 24px;
+}
+
+@media (max-width: 640px) {
+  .hudKey {
+    font-size: 11px;
+    column-gap: 8px;
+  }
+}
+
+:global(.spectator.expanded) .hudKey {
+  display: none;
+}
+
+.review { color: var(--blue); font-weight: 600; }
+
+.viewport { position: relative; }
+.frenzy { color: var(--orange); }
+.name {
+  min-height: 28px;
+  min-width: 0;
+  display: block;
+  text-align: inherit;
+  padding-block: 0;
+  border-radius: 2px;
+}
+.name strong { display: block; }
+.name[aria-pressed=true] { box-shadow: inset 0 -2px currentColor; }
+:global(.tanks-app) .name:enabled:hover { color: inherit; }
+.score .name { flex: 1; min-height: 20px; }

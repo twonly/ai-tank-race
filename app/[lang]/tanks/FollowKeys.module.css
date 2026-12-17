@@ -1,0 +1,79 @@
+.overlay {
+  --key: clamp(21px, 3.5cqi, 30px);
+  pointer-events: none;
+  position: absolute;
+  top: clamp(7px, 1.5cqi, 18px);
+  left: clamp(7px, 1.5cqi, 18px);
+  color: var(--fg);
+  background: color-mix(in srgb, var(--bg) 88%, transparent);
+  border: 1px solid color-mix(in srgb, var(--fg) 18%, transparent);
+  border-radius: 10px;
+  padding: 3px 7px 7px;
+  font-weight: 650;
+}
+canvas[data-keys-bottom] + .overlay { top: auto; bottom: clamp(7px, 1.5cqi, 18px); }
+.head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px;
+}
+.head strong {
+  max-width: calc(var(--key) * 4.35);
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+  text-wrap: balance;
+  margin-block: 3px;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+  font-size: clamp(11px, 1.6cqi, 14px);
+  color: var(--seat);
+}
+.head button {
+  pointer-events: auto;
+  font-size: 17px;
+  width: 28px;
+  height: 26px;
+  min-height: 26px;
+  margin-right: -5px;
+  line-height: 1;
+}
+.keys {
+  display: grid;
+  grid-template-columns: repeat(5, var(--key));
+  grid-auto-rows: var(--key);
+  gap: 3px;
+}
+.keys small {
+  grid-area: 1 / 4 / 2 / span 2;
+  font-size: clamp(10px, 1.5cqi, 12px);
+  letter-spacing: 0;
+  color: var(--mute);
+  place-self: center;
+  white-space: nowrap;
+  font-weight: 500;
+}
+.keys kbd {
+  font: 650 clamp(13px, 2.4cqi, 20px)/1 system-ui, sans-serif;
+  display: grid;
+  place-items: center;
+  background: var(--hot);
+  border: 1px solid var(--track);
+  border-bottom-width: 2px;
+  border-radius: 5px;
+}
+.keys kbd[data-on="true"] {
+  background: var(--seat);
+  border-color: var(--seat);
+  color: var(--bg);
+  transform: translateY(1px);
+}
+.keys [data-key=up] { grid-area: 1 / 2; }
+.keys [data-key=left] { grid-area: 2 / 1; }
+.keys [data-key=down] { grid-area: 2 / 2; }
+.keys [data-key=right] { grid-area: 2 / 3; }
+.keys [data-key=ccw] { grid-area: 1 / 1; }
+.keys [data-key=cw] { grid-area: 1 / 3; }
+.keys [data-key=fire] { grid-area: 2 / 4 / 3 / span 2; font-size: clamp(11px, 1.6cqi, 14px); }

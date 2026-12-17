@@ -1,0 +1,39 @@
+.record { min-width: 0; }
+.record > div {
+  text-align: left;
+  margin: 12px 0;
+  border: 1px solid var(--rule);
+  padding: clamp(12px, 2vw, 20px);
+  border-radius: 12px;
+  color: var(--fg);
+}
+.record > div > h2 { font-size: 16px; line-height: 1.4; }
+.record > div > p { margin-top: 8px; font-size: 13px; line-height: 1.65; }
+.record table {
+  width: 100%;
+  table-layout: fixed;
+  border-collapse: collapse;
+  margin: 16px auto;
+  font-variant-numeric: tabular-nums;
+}
+.record caption { text-align: left; font-weight: 600; padding-bottom: 4px; }
+.record th, .record td {
+  text-align: right;
+  overflow-wrap: anywhere;
+  font-weight: 500;
+  line-height: 1.45;
+  padding: 8px 0 8px 6px;
+  border-bottom: 1px solid var(--rule);
+}
+.record thead, .record td:nth-child(3) { color: var(--mute); }
+.record th:first-child { text-align: left; width: 37%; padding-left: 0; }
+.record td:last-child { font-weight: 650; }
+.record th small {
+  display: block;
+  color: var(--mute);
+  font-size: 12px;
+  margin-top: 2px;
+}
+.record td b {
+  color: var(--blue);
+}

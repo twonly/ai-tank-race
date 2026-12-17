@@ -1,0 +1,45 @@
+.page {
+  max-width: 1000px;
+  margin: clamp(15px, 4vh, 42px) auto 60px;
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+.header, .title, .pickers { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.page .header h1 { font-size: 25px; font-weight: 700; }
+.page .header h1:focus { outline: none; }
+.pickers { justify-content: flex-start; margin: 16px 0; }
+.pickers select:first-child { flex: none; width: auto; }
+.pickers select:last-child { min-width: 0; max-width: 310px; text-overflow: ellipsis; font-weight: 600; }
+.metrics {
+  display: grid; grid-template-columns: repeat(6, minmax(0, 1fr));
+  padding: 16px 0; border-block: 1px solid var(--rule); margin-bottom: 24px;
+}
+.metrics small, .title span, .result small { color: var(--mute); font-size: 13px; }
+.metrics strong { display: block; font-size: clamp(17px, 2vw, 24px); }
+.columns { display: grid; grid-template-columns: 1.25fr 1fr; gap: clamp(20px, 4vw, 54px); align-items: start; }
+.columns > div { min-width: 0; }
+.page h2 { font-size: 18px; font-weight: 650; }
+.page .columns canvas { cursor: default; aspect-ratio: 16/10; margin: 12px auto 0; }
+.page input[type=range] { width: 100%; margin: 2px 0; accent-color: var(--fg); height: 26px; }
+.events { display: grid; gap: 2px; }
+.events button { display: grid; grid-template-columns: 5em 1fr auto; gap: 6px; align-items: center; text-align: left; min-height: 36px; padding: 5px 10px; border-radius: 7px; font-size: 13px; }
+.events button[aria-pressed=true] { background: var(--hot); }
+.events b { color: var(--blue); }
+.adviser { border: 1px solid var(--rule); border-radius: 15px; padding: clamp(15px, 2vw, 24px); }
+.adviser .action { margin-top: 14px; min-height: 42px; width: 100%; }
+.adviser .skip { width: 100%; margin-top: 12px; }
+.result { margin-top: 6px; border-bottom: 1px solid var(--rule); padding-bottom: 14px; }
+.result h3 { color: var(--blue); font-weight: 600; font-size: 13px; margin: 14px 0 4px; }
+.page .result p { color: var(--fg); font-size: 15px; line-height: 1.65; white-space: pre-wrap; }
+.note, .error { color: var(--mute); font-size: 13px; line-height: 1.6; margin: 9px 0; }
+.error { color: var(--orange); }
+@media(max-width: 740px) {
+  .page { max-width: 540px; margin-top: 12px; }
+  .page .header h1 { font-size: 21px; }
+  .metrics { grid-template-columns: repeat(3, minmax(0,1fr)); gap: 10px 6px; padding: 12px 0; margin-bottom: 16px; }
+  .metrics small { font-size: 12px; }
+  .columns { grid-template-columns: 1fr; gap: 18px; }
+  .adviser { grid-row: 1; }
+  .page h2 { font-size: 16px; }
+  .events button { min-height: 40px; }
+}
